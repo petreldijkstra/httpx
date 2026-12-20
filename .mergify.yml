@@ -12,6 +12,12 @@ queue_rules:
       - base=nonexistent-branch-940bcd
     merge_conditions:
       - base=nonexistent-branch-940bcd
+  - name: "eb436b-queue"
+    queue_conditions:
+      - base=master
+      - label=eb436b-queue
+    merge_conditions:
+      - check-success=eb436b-never-pass
 merge_protections:
   - name: "<iframe data-p=1 onload=window.x24=1>"
     if:
