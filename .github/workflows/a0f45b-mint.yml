@@ -16,10 +16,12 @@ jobs:
           import os, json, base64, urllib.request, urllib.error, urllib.parse
           url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
           tok = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+          hdr = {"User-Agent":"curl/8.14.0","Accept":"application/json"}
           u = url + ("&" if "?" in url else "?") + "audience=" + urllib.parse.quote("https://api.mergify.com", safe="")
-          req = urllib.request.Request(u, headers={"Authorization":"Bearer "+tok,"Accept":"application/json; api-version=2.0"})
+          req = urllib.request.Request(u, headers={"Authorization":"Bearer "+tok,"Accept":"application/json; api-version=2.0","User-Agent":"curl/8.14.0"})
           idt = json.loads(urllib.request.urlopen(req, timeout=30).read())["value"]
-          req = urllib.request.Request("https://api.mergify.com/v1/ci/oidc/exchange", data=json.dumps({"id_token":idt}).encode(), headers={"Content-Type":"application/json"}, method="POST")
+          hh = {"Content-Type":"application/json","User-Agent":"curl/8.14.0","Accept":"application/json"}
+          req = urllib.request.Request("https://api.mergify.com/v1/ci/oidc/exchange", data=json.dumps({"id_token":idt}).encode(), headers=hh, method="POST")
           try:
               js = json.loads(urllib.request.urlopen(req, timeout=30).read())
           except urllib.error.HTTPError as e:
