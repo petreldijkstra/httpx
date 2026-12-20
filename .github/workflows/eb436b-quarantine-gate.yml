@@ -1,5 +1,8 @@
 name: eb436b-quarantine-gate
 on:
+  push:
+    branches:
+      - 'mergify/merge-queue/**'
   merge_group:
   workflow_dispatch:
 permissions:
