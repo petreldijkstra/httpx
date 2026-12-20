@@ -1,0 +1,28 @@
+name: eb436b-quarantine-gate
+on:
+  merge_group:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  eb436b-never-pass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Mergifyio/setup-cli@v1
+        with:
+          mergify_cli_version: latest
+      - name: Run failing test and process with Mergify Test Engine
+        run: |
+          cat > junit.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <testsuites>
+            <testsuite name="eb436b-suite" tests="1" failures="1">
+              <testcase classname="gateclass" name="test_eb436b_should_fail_a0f45b" time="0.01">
+                <failure message="intentional failing test for merge queue quarantine gate">boom</failure>
+              </testcase>
+            </testsuite>
+          </testsuites>
+          XML
+          mergify ci junit-process --test-exit-code 1 junit.xml
