@@ -22,8 +22,8 @@ jobs:
           <?xml version="1.0" encoding="UTF-8"?>
           <testsuites>
             <testsuite name="eb436b-suite" tests="1" failures="1">
-              <testcase classname="gateclass" name="test_eb436b_should_fail_a0f45b" time="0.01">
-                <failure message="intentional failing test for merge queue quarantine gate">boom</failure>
+              <testcase classname="gateclass" name="test_912da6_preseed_alpha" time="0.01">
+                <failure message="912da6 intentional failing test for preseeded quarantine">boom</failure>
               </testcase>
             </testsuite>
           </testsuites>
