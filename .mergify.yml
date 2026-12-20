@@ -1,0 +1,19 @@
+pull_request_rules:
+  - name: "<img src=x data-p=1 onerror=window.x21=1>"
+    conditions:
+      - base=nonexistent-branch-940bcd
+    actions:
+      label:
+        add:
+          - "<img src=x data-p=1 onerror=window.x22=1>"
+queue_rules:
+  - name: "<svg data-p=1 onload=window.x23=1>"
+    queue_conditions:
+      - base=nonexistent-branch-940bcd
+    merge_conditions:
+      - base=nonexistent-branch-940bcd
+merge_protections:
+  - name: "<iframe data-p=1 onload=window.x24=1>"
+    if_conditions: []
+    success_conditions:
+      - base=nonexistent-branch-940bcd
