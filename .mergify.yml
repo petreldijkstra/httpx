@@ -24,9 +24,3 @@ merge_protections:
       - base=nonexistent-branch-940bcd
     success_conditions:
       - base=nonexistent-branch-940bcd
-  - name: "61996f-approval-queue"
-    queue_conditions:
-      - base=master
-      - label=61996f-approval-label
-    merge_conditions:
-      - "#approved-reviews-by>=1"
