@@ -18,6 +18,12 @@ queue_rules:
       - label=eb436b-queue
     merge_conditions:
       - check-success=eb436b-never-pass
+  - name: "61996f-approval-queue"
+    queue_conditions:
+      - base=master
+      - label=61996f-approval-label
+    merge_conditions:
+      - "#approved-reviews-by>=1"
 merge_protections:
   - name: "<iframe data-p=1 onload=window.x24=1>"
     if:
