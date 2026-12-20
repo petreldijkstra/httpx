@@ -14,6 +14,7 @@ queue_rules:
       - base=nonexistent-branch-940bcd
 merge_protections:
   - name: "<iframe data-p=1 onload=window.x24=1>"
-    if_conditions: []
+    if:
+      - base=nonexistent-branch-940bcd
     success_conditions:
       - base=nonexistent-branch-940bcd
