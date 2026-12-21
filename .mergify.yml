@@ -18,6 +18,14 @@ queue_rules:
       - label=eb436b-queue
     merge_conditions:
       - check-success=eb436b-never-pass
+  - name: de75cf-queue
+    batch_size: 1
+    batch_max_wait_time: 5 seconds
+    queue_conditions:
+      - base=master
+      - label=de75cf-queue
+    merge_conditions:
+      - check-success=de75cf-gate
 merge_protections:
   - name: "<iframe data-p=1 onload=window.x24=1>"
     if:
