@@ -22,8 +22,8 @@ jobs:
           <?xml version="1.0" encoding="UTF-8"?>
           <testsuites>
             <testsuite name="eb436b-suite" tests="1" failures="1">
-              <testcase classname="gateclass" name="test_c8ec7d_1797819887" time="0.01">
-                <failure message="c8ec7d intentional unquarantined failure 1797819887">boom</failure>
+              <testcase classname="gateclass" name="test_b4476d_preseed_alpha" time="0.01">
+                <failure message="b4476d intentional failing test for preseeded quarantine">boom</failure>
               </testcase>
             </testsuite>
           </testsuites>
