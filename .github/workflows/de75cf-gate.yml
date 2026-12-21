@@ -1,0 +1,11 @@
+name: de75cf-gate
+on:
+  push:
+    branches:
+      - 'mergify/merge-queue/**'
+  workflow_dispatch:
+jobs:
+  de75cf-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "de75cf gate ok"
